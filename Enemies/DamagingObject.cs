@@ -4,7 +4,7 @@ using System;
 public partial class DamagingObject : Area2D
 {
     [Export]
-    protected Vector2 velocity = new Vector2(-300f, 0);
+    protected Vector2 velocity = new Vector2(-350f, 0);
 
     public override void _Ready()
     {
