@@ -9,6 +9,8 @@ public partial class Player : CharacterBody2D
     public float JumpVelocity { get; set; } = -800f;
     [Export]
     public float ReloadTime { get; set; } = 0.5f;
+    [Export]
+    public float WalkMaxSpeed { get; set; } = 300f;
     
     private float BulletSpeed = 1000f;
     private PackedScene BulletScene = GD.Load<PackedScene>("res://Bullet/Bullet.tscn");
@@ -23,6 +25,7 @@ public partial class Player : CharacterBody2D
     public override void _PhysicsProcess(double delta)
     {
         velocity = Velocity;
+        velocity.X = Input.GetAxis("ui_left", "ui_right") * WalkMaxSpeed;
 
         if (!IsOnFloor())
         {
